@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 设置网页字符编码为 UTF-8，支持中文 -->
+    <meta charset="UTF-8">
+    <!-- 设置网页视口，确保在不同屏幕上正常显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页标题 -->
+    <title>花园宝宝 - 学习打卡</title>
+    <!-- 引入外部样式表文件 style.css -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 整个网页的主容器 -->
+    <div class="app-container">
+        
+        <!-- 顶部导航栏（模仿 Python 版本的底部导航，放在顶部更适合网页） -->
+        <nav class="nav-bar">
+            <button class="nav-btn" onclick="showSection('garden')">🌸 花园</button>
+            <button class="nav-btn active" onclick="showSection('main')">📋 主界面</button>
+            <button class="nav-btn" onclick="showSection('profile')">👤 我的</button>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            
+            <!-- 花园页面 -->
+            <section id="garden" class="page-section" style="display: none;">
+                <div class="garden-content">
+                    <h1 class="garden-title">🌸 花园</h1>
+                    <p class="garden-subtitle">在这里，每一朵花都代表你的努力</p>
+                </div>
+            </section>
+
+            <!-- 主界面页面 -->
+            <section id="main" class="page-section active">
+                <div class="main-layout">
+                    
+                    <!-- 时间显示区域（黄金比例位置） -->
+                    <div class="time-display" id="time-display">
+                        <button class="time-btn" id="time-btn" onclick="showPendingTasks()">
+                            <span id="current-time">00:00:00</span>
+                        </button>
+                    </div>
+
+                    <!-- 任务信息区域 -->
+                    <div class="task-info-section" id="task-info-section">
+                        <h2 class="task-name" id="task-name">任务名称</h2>
+                        <p class="task-detail" id="task-detail">任务详情</p>
+                        <button class="action-btn" id="start-task-btn" onclick="startTask()">开始任务</button>
+                    </div>
+
+                    <!-- 花朵和古诗展示区域 -->
+                    <div class="flower-poetry-section">
+                        <!-- 左侧古诗（竖排） -->
+                        <div class="poetry-left" id="poetry-left" onclick="changePoetry()"></div>
+                        
+                        <!-- 花朵展示区 -->
+                        <div class="flower-display">
+                            <img id="flower-image" src="sources/flowers/flower1.png" alt="花朵" class="flower-img">
+                        </div>
+                        
+                        <!-- 右侧古诗（竖排） -->
+                        <div class="poetry-right" id="poetry-right" onclick="changePoetry()"></div>
+                    </div>
+
+                    <!-- 步骤展示区域（可滚动） -->
+                    <div class="steps-scroll-container" id="steps-scroll-container">
+                        <div class="steps-list" id="steps-list">
+                            <!-- 步骤项会通过 JavaScript 动态添加 -->
+                        </div>
+                    </div>
+
+                    <!-- 任务提醒区域 -->
+                    <div class="reminder-label" id="reminder-label"></div>
+                </div>
+            </section>
+
+            <!-- 我的页面 -->
+            <section id="profile" class="page-section" style="display: none;">
+                <div class="profile-layout">
+                    <!-- 设置按钮 -->
+                    <button class="settings-btn" onclick="showSection('settings')">⚙️ 设置</button>
+                    
+                    <!-- 头像和用户名 -->
+                    <div class="profile-center">
+                        <img id="avatar-image" src="sources/avatars/head0.png" alt="头像" class="avatar-img" onclick="showAvatarPopup()">
+                        <button class="username-btn" id="username-btn" onclick="showUsernamePopup()">小英雄</button>
+                    </div>
+                    
+                    <!-- 任务管理入口 -->
+                    <button class="profile-menu-btn" onclick="showSection('task-management')">📝 任务管理</button>
+                    
+                    <!-- 更新日志按钮 -->
+                    <button class="profile-menu-btn" onclick="showSection('update-log')">📖 更新日志</button>
+                </div>
+            </section>
+
+            <!-- 设置页面 -->
+            <section id="settings" class="page-section" style="display: none;">
+                <div class="settings-layout">
+                    <h2 class="settings-title">⚙️ 设置</h2>
+                    
+                    <!-- 背景图片选择 -->
+                    <div class="setting-item">
+                        <label>背景图片：</label>
+                        <select id="background-select" onchange="changeBackground()">
+                            <option value="sources/backgrounds/bk0.jpg">默认背景</option>
+                            <option value="sources/backgrounds/bk1.jpg">背景一</option>
+                            <option value="sources/backgrounds/bk2.jpg">背景二</option>
+                            <option value="sources/backgrounds/bk3.jpg">背景三</option>
+                            <option value="sources/backgrounds/bk4.jpg">背景四</option>
+                            <option value="sources/backgrounds/bk5.jpg">背景五</option>
+                            <option value="sources/backgrounds/bk6.jpg">背景六</option>
+                            <option value="sources/backgrounds/bk7.jpg">背景七</option>
+                            <option value="sources/backgrounds/bk8.jpg">背景八</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 背景透明度 -->
+                    <div class="setting-item">
+                        <label>背景透明度：</label>
+                        <input type="range" id="alpha-slider" min="0" max="1" step="0.1" value="1" onchange="changeAlpha()">
+                    </div>
+                    
+                    <!-- 字体颜色切换 -->
+                    <div class="setting-item">
+                        <label>黑色字体：</label>
+                        <input type="checkbox" id="font-color-switch" checked onchange="changeFontColor()">
+                    </div>
+                    
+                    <button class="back-btn" onclick="showSection('profile')">返回</button>
+                </div>
+            </section>
+
+            <!-- 任务管理页面 -->
+            <section id="task-management" class="page-section" style="display: none;">
+                <div class="task-management-layout">
+                    <div class="page-header">
+                        <h2 class="page-title">任务管理</h2>
+                        <button class="header-btn" onclick="showSection('history')">📜 历史</button>
+                        <button class="header-btn" onclick="showSection('profile')">↩️ 返回</button>
+                    </div>
+                    
+                    <!-- 任务列表 -->
+                    <div class="task-list-container" id="task-list-container">
+                        <!-- 任务列表会通过 JavaScript 动态添加 -->
+                    </div>
+                    
+                    <!-- 创建新任务按钮 -->
+                    <button class="create-btn" onclick="showEditTask()">➕ 创建新任务</button>
+                </div>
+            </section>
+
+            <!-- 编辑任务页面 -->
+            <section id="edit-task" class="page-section" style="display: none;">
+                <div class="edit-task-layout">
+                    <div class="page-header">
+                        <h2 class="page-title">编辑任务</h2>
+                        <button class="header-btn" onclick="cancelEdit()">取消</button>
+                    </div>
+                    
+                    <!-- 任务名称输入 -->
+                    <div class="input-group">
+                        <label>任务名称：</label>
+                        <input type="text" id="edit-task-name" placeholder="输入任务名称">
+                    </div>
+                    
+                    <!-- 任务时长输入 -->
+                    <div class="input-group">
+                        <label>任务时长：</label>
+                        <input type="number" id="edit-task-duration" placeholder="输入时长" min="1">
+                        <select id="edit-task-duration-unit">
+                            <option value="分钟">分钟</option>
+                            <option value="小时">小时</option>
+                            <option value="天">天</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 任务步骤管理 -->
+                    <div class="input-group">
+                        <label>任务步骤：</label>
+                        <button class="manage-steps-btn" onclick="manageSteps()">📝 管理步骤</button>
+                    </div>
+                    
+                    <button class="save-btn" onclick="saveTask()">💾 保存并退出</button>
+                </div>
+            </section>
+
+            <!-- 历史任务页面 -->
+            <section id="history" class="page-section" style="display: none;">
+                <div class="history-layout">
+                    <div class="page-header">
+                        <h2 class="page-title">已完成的任务</h2>
+                        <button class="header-btn" onclick="showSection('task-management')">↩️ 返回</button>
+                    </div>
+                    
+                    <!-- 历史任务列表 -->
+                    <div class="history-list-container" id="history-list-container">
+                        <!-- 历史任务会通过 JavaScript 动态添加 -->
+                    </div>
+                    
+                    <!-- 清空历史按钮 -->
+                    <button class="clear-btn" onclick="clearHistory()">🗑️ 一键清空历史</button>
+                </div>
+            </section>
+
+            <!-- 更新日志页面 -->
+            <section id="update-log" class="page-section" style="display: none;">
+                <div class="update-log-layout">
+                    <div class="page-header">
+                        <h2 class="page-title">更新日志</h2>
+                        <button class="header-btn" onclick="showSection('profile')">↩️ 返回</button>
+                    </div>
+                    
+                    <p class="tip-text">点击版本号查看更新日志</p>
+                    
+                    <!-- 日志文件列表 -->
+                    <div class="log-list-container" id="log-list-container">
+                        <!-- 日志文件列表会通过 JavaScript 动态添加 -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 弹窗容器 -->
+        <div id="popup-overlay" class="popup-overlay" style="display: none;">
+            <div class="popup-content" id="popup-content">
+                <!-- 弹窗内容会动态添加 -->
+            </div>
+        </div>
+
+        <!-- 步骤管理弹窗 -->
+        <div id="steps-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3 class="modal-title">管理任务步骤</h3>
+                <div class="modal-steps-list" id="modal-steps-list">
+                    <!-- 步骤列表会动态添加 -->
+                </div>
+                <button class="modal-add-btn" onclick="addStep()">➕ 添加步骤</button>
+                <div class="modal-buttons">
+                    <button class="modal-save-btn" onclick="closeStepsModal()">✅ 保存</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 引入外部 JavaScript 文件 app.js -->
+    <script src="app.js"></script>
+</body>
+</html>
